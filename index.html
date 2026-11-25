@@ -72,9 +72,64 @@ details[open] .faqchev{transform:rotate(45deg)}
 .studio-grid figure:not(.studio-big) img{object-position:center 25%}
 @media (max-width:900px){.studio-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(230px,46vw,380px)}.studio-big{grid-row:span 1}.studio-grid figure:last-child{grid-column:span 2}.studio-grid figure:last-child img{object-position:center 30%}}
 @media (max-width:520px){.studio-grid{gap:10px}}
+
+/* --- mobile: barra CTA fissa + rifiniture --- */
+.cta-bar{display:none}
+[hidden]{display:none!important}
+@media (max-width:979px){
+  .cta-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid rgba(22,58,95,.1);box-shadow:0 -14px 30px -18px rgba(22,58,95,.35)}
+  .cta-inner{position:relative;display:flex;gap:8px;width:100%;max-width:640px;margin:0 auto}
+  .cta-btn{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:52px;padding:0 10px;border-radius:100px;font:600 14.5px 'Manrope',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .2s}
+  .cta-btn:active{transform:scale(.97)}
+  .cta-btn svg{flex:0 0 auto;width:18px;height:18px}
+  .cta-primary{flex:1.6 1 0;background:#163A5F;color:#fff;border:1.5px solid #163A5F;box-shadow:0 10px 22px -10px rgba(22,58,95,.7)}
+  .cta-secondary{flex:1 1 0;background:#fff;color:#163A5F;border:1.5px solid rgba(22,58,95,.25)}
+  .cta-btn[aria-expanded="true"]{background:#F1EADD;border-color:#C9A96A}
+  .cta-sheet{position:absolute;left:0;right:0;bottom:calc(100% + 12px);background:#fff;border:1px solid rgba(22,58,95,.12);border-radius:20px;box-shadow:0 30px 60px -20px rgba(22,58,95,.4);padding:8px;display:grid;gap:4px}
+  .cta-sheet a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#163A5F;min-height:60px}
+  .cta-sheet a:active{background:#F1EADD}
+  .cta-sheet .cs-ico{flex:0 0 40px;height:40px;border-radius:12px;background:#163A5F;color:#fff;display:flex;align-items:center;justify-content:center}
+  .cta-sheet .cs-t{display:block;font:700 16px 'Manrope',sans-serif;line-height:1.2}
+  .cta-sheet .cs-n{display:block;font:600 15px 'Inter',sans-serif;margin-top:2px;color:#163A5F}
+  .cta-sheet .cs-h{display:block;font-size:12.5px;color:#6b7883;margin-top:1px;line-height:1.3}
+  footer[role=contentinfo]{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-top:84px}
+  #mobile-panel{max-height:calc(100vh - 76px - 84px);overflow-y:auto}
+  /* area di tocco >= 44px senza alterare il layout */
+  .maps-link,.footer-link,a[href^="tel:"],footer a[href$=".html"],#cookie-prefs-link{position:relative}
+  .maps-link::before,.footer-link::before,a[href^="tel:"]::before,footer a[href$=".html"]::before,#cookie-prefs-link::before{content:"";position:absolute;inset:-14px -10px}
+  /* cookie banner compatto, sopra la barra */
+  #cookie-banner{left:12px!important;right:12px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;padding:16px 18px!important;max-height:calc(100vh - 190px);overflow-y:auto}
+  #cookie-banner-text{font-size:.84rem!important;line-height:1.5!important}
+  #cookie-banner p:first-child{margin-bottom:4px!important;font-size:.95rem!important}
+  .cookie-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;margin-top:12px!important}
+  .cookie-actions button{padding:12px 10px!important;min-height:44px}
+  #cookie-reject-btn{order:1}
+  #cookie-accept-btn{order:2}
+  #cookie-customize-btn{order:3;grid-column:1/-1;background:none!important;border:none!important;text-decoration:underline;padding:6px!important;min-height:36px}
+}
+@media (max-width:640px){
+  .stats-list{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 12px!important;padding:26px 0!important}
+  .stats-div{display:none!important}
+  .why-grid>div{padding:24px!important}
+  .team-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-left:calc(-1*clamp(20px,5vw,56px));margin-right:calc(-1*clamp(20px,5vw,56px));padding:0 clamp(20px,5vw,56px) 16px;scroll-padding-left:clamp(20px,5vw,56px);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .team-grid::-webkit-scrollbar{display:none}
+  .team-grid .team-card{flex:0 0 74%;scroll-snap-align:start}
+  .team-hint{display:flex!important}
+}
+@media (max-width:560px){
+  .tech-gallery{grid-template-columns:1fr 1fr!important;gap:12px!important}
+  .tech-gallery figcaption{font-size:12.5px!important;padding:36px 12px 12px!important;line-height:1.25}
+}
+@media (max-width:480px){
+  .eyebrow-hero{font-size:11.5px!important;letter-spacing:.12em!important;white-space:nowrap}
+  .eyebrow-line{width:16px!important}
+  #contatti .call-btn,#contatti .wa-btn{width:100%;justify-content:center;text-align:center;padding:15px 14px!important;font-size:14.5px!important}
+}
+.team-hint{display:none;align-items:center;justify-content:center;gap:8px;margin-top:4px;font:600 13px 'Manrope',sans-serif;color:#6b7883}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Dentist","name":"Odontoiatria Cioccoloni","legalName":"Odontoiatria Cioccoloni Società a Responsabilità Limitata Semplificata","vatID":"17935371009","taxID":"17935371009","description":"Studio dentistico dal 1989 con sedi a Roma (Prati) e Poggio Moiano. Implantologia, ortodonzia, estetica dentale, igiene e prevenzione con tecnologia digitale.","priceRange":"€€","foundingDate":"1989","image":"images/founders.webp","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"44","bestRating":"5"},"address":[{"@type":"PostalAddress","streetAddress":"Via Crescenzio 19","addressLocality":"Roma","postalCode":"00193","addressRegion":"RM","addressCountry":"IT"},{"@type":"PostalAddress","streetAddress":"Via Garibaldi 4","addressLocality":"Poggio Moiano","addressRegion":"RI","postalCode":"02037","addressCountry":"IT"}],"department":[{"@type":"Dentist","name":"Odontoiatria Cioccoloni — Roma Prati","telephone":"+390668210621","address":{"@type":"PostalAddress","streetAddress":"Via Crescenzio 19","addressLocality":"Roma","postalCode":"00193","addressRegion":"RM","addressCountry":"IT"},"areaServed":"Roma Prati","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"14:00","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"14:00","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"14:00","closes":"18:30"}]},{"@type":"Dentist","name":"Odontoiatria Cioccoloni — Poggio Moiano","telephone":"+390765876694","address":{"@type":"PostalAddress","streetAddress":"Via Garibaldi 4","addressLocality":"Poggio Moiano","addressRegion":"RI","postalCode":"02037","addressCountry":"IT"},"areaServed":"Poggio Moiano","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"18:00"}]}],"medicalSpecialty":["Implantology","Orthodontic","CosmeticDentistry"]}
+{"@context":"https://schema.org","@type":"Dentist","name":"Odontoiatria Cioccoloni","legalName":"Odontoiatria Cioccoloni Società a Responsabilità Limitata Semplificata","vatID":"17935371009","taxID":"17935371009","description":"Studio dentistico dal 1989 con sedi a Roma (Prati) e Poggio Moiano. Implantologia, ortodonzia, estetica dentale, igiene e prevenzione con tecnologia digitale.","priceRange":"€€","email":"odontoiatriacioccoloni@gmail.com","foundingDate":"1989","image":"images/founders.webp","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"44","bestRating":"5"},"address":[{"@type":"PostalAddress","streetAddress":"Via Crescenzio 19","addressLocality":"Roma","postalCode":"00193","addressRegion":"RM","addressCountry":"IT"},{"@type":"PostalAddress","streetAddress":"Via Garibaldi 4","addressLocality":"Poggio Moiano","addressRegion":"RI","postalCode":"02037","addressCountry":"IT"}],"department":[{"@type":"Dentist","name":"Odontoiatria Cioccoloni — Roma Prati","telephone":"+390668210621","address":{"@type":"PostalAddress","streetAddress":"Via Crescenzio 19","addressLocality":"Roma","postalCode":"00193","addressRegion":"RM","addressCountry":"IT"},"areaServed":"Roma Prati","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"14:00","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"14:00","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"14:00","closes":"18:30"}]},{"@type":"Dentist","name":"Odontoiatria Cioccoloni — Poggio Moiano","telephone":"+390765876694","address":{"@type":"PostalAddress","streetAddress":"Via Garibaldi 4","addressLocality":"Poggio Moiano","addressRegion":"RI","postalCode":"02037","addressCountry":"IT"},"areaServed":"Poggio Moiano","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"18:00"}]}],"medicalSpecialty":["Implantology","Orthodontic","CosmeticDentistry"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Come posso prenotare una prima visita?","acceptedAnswer":{"@type":"Answer","text":"Puoi prenotare online tramite Alfadocs oppure telefonicamente. Ti proponiamo il primo appuntamento disponibile presso la sede di Roma Prati o di Poggio Moiano."}},{"@type":"Question","name":"Accettate nuovi pazienti e intere famiglie?","acceptedAnswer":{"@type":"Answer","text":"Sì. Seguiamo pazienti di tutte le età, dai bambini agli adulti, con un approccio pensato per accompagnare le famiglie nel lungo periodo."}},{"@type":"Question","name":"Quali tecnologie utilizzate?","acceptedAnswer":{"@type":"Answer","text":"Lavoriamo con un flusso completamente digitale: scanner intraorale 3Shape, ortodonzia invisibile Invisalign e implantologia Straumann, per diagnosi precise e trattamenti confortevoli."}},{"@type":"Question","name":"Trattate pazienti ansiosi e bambini?","acceptedAnswer":{"@type":"Answer","text":"Sì. Dedichiamo tempo all'ascolto e adottiamo un approccio graduale e rassicurante, particolarmente attento ai pazienti ansiosi e ai più piccoli."}},{"@type":"Question","name":"Sono disponibili piani di pagamento?","acceptedAnswer":{"@type":"Answer","text":"Sì, offriamo la possibilità di rateizzare i trattamenti, anche tramite PagoDIL, per rendere le cure più sostenibili."}},{"@type":"Question","name":"Dove si trovano gli studi?","acceptedAnswer":{"@type":"Answer","text":"A Roma in Via Crescenzio 19, quartiere Prati, e a Poggio Moiano, dove lo studio nasce nel 1989."}}]}
@@ -122,9 +177,9 @@ details[open] .faqchev{transform:rotate(45deg)}
 <section aria-label="Presentazione dello studio" style="padding:calc(76px + clamp(44px,7vw,76px)) 0 clamp(48px,6vw,80px);background:radial-gradient(120% 80% at 50% 0%,#f6f2ea 0%,rgba(246,242,234,0) 60%),#ffffff">
   <div style="width:100%;max-width:960px;margin:0 auto;padding:0 clamp(20px,5vw,56px);text-align:center" class="reveal">
     <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:24px">
-      <span style="width:26px;height:2px;background:#C9A96A;display:block"></span>
-      <span style="font:600 13px/1 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#163A5F">Studio odontoiatrico · dal 1989</span>
-      <span style="width:26px;height:2px;background:#C9A96A;display:block"></span>
+      <span class="eyebrow-line" style="width:26px;height:2px;background:#C9A96A;display:block"></span>
+      <span class="eyebrow-hero" style="font:600 13px/1 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#163A5F">Studio odontoiatrico · dal 1989</span>
+      <span class="eyebrow-line" style="width:26px;height:2px;background:#C9A96A;display:block"></span>
     </div>
     <h1 style="font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02">La cura del sorriso,<br>da oltre 30 anni.</h1>
     <p style="margin:24px auto 0;max-width:620px;font-size:clamp(1.05rem,1.4vw,1.2rem);color:#4b5763;line-height:1.65">Ogni sorriso racconta una storia. Da Odontoiatria Cioccoloni uniamo esperienza, innovazione e attenzione alla persona per offrire trattamenti personalizzati in un ambiente moderno, accogliente e tecnologicamente avanzato.</p>
@@ -161,22 +216,22 @@ details[open] .faqchev{transform:rotate(45deg)}
 <!-- ============ TRUST BAR ============ -->
 <section aria-label="I nostri numeri" style="background:#163A5F;color:#fff">
   <div style="width:100%;max-width:1220px;margin:0 auto;padding:0 clamp(20px,5vw,56px)">
-    <ul style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(24px,4vw,56px);padding:28px 0">
+    <ul class="stats-list" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(24px,4vw,56px);padding:28px 0">
       <li style="text-align:center">
         <div style="font:700 20px 'Manrope',sans-serif;color:#fff">Dal 1989</div>
         <div style="font-size:12.5px;letter-spacing:.06em;color:#D9C6A5;margin-top:3px">Studio storico di famiglia</div>
       </li>
-      <li aria-hidden="true" style="width:1px;height:34px;background:rgba(255,255,255,.18)"></li>
+      <li class="stats-div" aria-hidden="true" style="width:1px;height:34px;background:rgba(255,255,255,.18)"></li>
       <li style="text-align:center">
         <div style="font:700 20px 'Manrope',sans-serif;color:#fff">2 sedi</div>
         <div style="font-size:12.5px;letter-spacing:.06em;color:#D9C6A5;margin-top:3px">Roma Prati · Poggio Moiano</div>
       </li>
-      <li aria-hidden="true" style="width:1px;height:34px;background:rgba(255,255,255,.18)"></li>
+      <li class="stats-div" aria-hidden="true" style="width:1px;height:34px;background:rgba(255,255,255,.18)"></li>
       <li style="text-align:center">
         <div style="font:700 20px 'Manrope',sans-serif;color:#fff">Digitale</div>
         <div style="font-size:12.5px;letter-spacing:.06em;color:#D9C6A5;margin-top:3px">Tecnologia di ultima generazione</div>
       </li>
-      <li aria-hidden="true" style="width:1px;height:34px;background:rgba(255,255,255,.18)"></li>
+      <li class="stats-div" aria-hidden="true" style="width:1px;height:34px;background:rgba(255,255,255,.18)"></li>
       <li style="text-align:center">
         <div style="font:700 20px 'Manrope',sans-serif;color:#fff;display:flex;align-items:center;gap:6px;justify-content:center"><span style="color:#F4B400;letter-spacing:1px">★★★★★</span> 5,0</div>
         <div style="font-size:12.5px;letter-spacing:.06em;color:#D9C6A5;margin-top:3px">su Google · 44 recensioni</div>
@@ -213,9 +268,9 @@ details[open] .faqchev{transform:rotate(45deg)}
     </div>
     <div style="flex:1 1 400px;min-width:0">
       <div style="position:relative;max-width:560px">
-        <img src="images/team-group.webp" width="1700" height="956" loading="lazy" alt="Il team dello studio Odontoiatria Cioccoloni" style="display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 34px 60px -28px rgba(22,58,95,.35)">
+        <img src="images/chi-siamo-studio.webp" width="1400" height="933" loading="lazy" alt="Sala d'attesa dello studio Odontoiatria Cioccoloni, con boiserie in legno e poltroncine verdi" style="display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 34px 60px -28px rgba(22,58,95,.35)">
         <div style="position:absolute;left:-8px;bottom:-22px;background:#fff;border:1px solid rgba(22,58,95,.1);box-shadow:0 20px 40px -18px rgba(22,58,95,.3);border-radius:16px;padding:16px 22px;max-width:250px">
-          <p style="font:600 15px 'Manrope',sans-serif;color:#163A5F;line-height:1.35">Una squadra affiatata, un unico obiettivo: il tuo sorriso.</p>
+          <p style="font:600 15px 'Manrope',sans-serif;color:#163A5F;line-height:1.35">Ambienti curati, pensati per farti sentire a casa.</p>
         </div>
       </div>
     </div>
@@ -233,7 +288,7 @@ details[open] .faqchev{transform:rotate(45deg)}
       <h2 style="font-size:clamp(2rem,3.4vw,2.9rem)">Motivi per affidarti a noi</h2>
       <p style="margin-top:18px;font-size:1.05rem;color:#4b5763;line-height:1.65">Competenza clinica, tecnologia e relazione umana: ecco cosa rende la nostra cura diversa.</p>
     </div>
-    <div style="margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px" class="reveal">
+    <div class="why-grid reveal" style="margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px">
       <div class="card-hover" style="background:#fff;border:1px solid rgba(22,58,95,.09);border-radius:20px;padding:32px">
         <div style="width:52px;height:52px;border-radius:14px;background:#F1EADD;display:flex;align-items:center;justify-content:center;margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#163A5F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3 style="font-size:1.22rem;margin-bottom:8px">Oltre 30 anni di esperienza</h3>
@@ -358,7 +413,7 @@ details[open] .faqchev{transform:rotate(45deg)}
         <p style="color:rgba(255,255,255,.75);font-size:.98rem;line-height:1.6">Impronte digitali senza paste e materiali: rilievi rapidi, precisi e più piacevoli.</p>
       </div>
     </div>
-    <div class="reveal" style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+    <div class="tech-gallery reveal" style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
       <figure style="margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#163A5F"><img src="images/tec-scanner.webp" alt="Scanner intraorale 3Shape sul suo supporto" loading="lazy" width="1200" height="800" style="width:100%;height:100%;object-fit:cover;object-position:center"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(to top,rgba(15,42,70,.9),rgba(15,42,70,0));font:600 14px 'Manrope',sans-serif;color:#fff">Scanner intraorale 3Shape</figcaption></figure>
       <figure style="margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#163A5F"><img src="images/tec-radiologia-3d.webp" alt="Apparecchio radiologico digitale dello studio" loading="lazy" width="667" height="1000" style="width:100%;height:100%;object-fit:cover;object-position:center"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(to top,rgba(15,42,70,.9),rgba(15,42,70,0));font:600 14px 'Manrope',sans-serif;color:#fff">Radiologia digitale</figcaption></figure>
       <figure style="margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#163A5F"><img src="images/tec-panoramica.webp" alt="Radiografia panoramica delle arcate dentali sul monitor" loading="lazy" width="667" height="1000" style="width:100%;height:100%;object-fit:cover;object-position:center"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(to top,rgba(15,42,70,.9),rgba(15,42,70,0));font:600 14px 'Manrope',sans-serif;color:#fff">Radiografia panoramica</figcaption></figure>
@@ -388,8 +443,8 @@ details[open] .faqchev{transform:rotate(45deg)}
       <figure class="studio-big"><img src="images/studio-spiegazione.webp" alt="Il dottor Nicolò Cioccoloni mostra al paziente il piano di cura sul monitor" loading="lazy" width="1300" height="867"><figcaption>Il piano di cura, spiegato con chiarezza</figcaption></figure>
       <figure><img src="images/studio-pazienti.webp" alt="Un'assistente e un paziente sorridono durante la seduta" loading="lazy" width="667" height="1000"><figcaption>Un ambiente sereno</figcaption></figure>
       <figure><img src="images/studio-visita.webp" alt="Il dottor Nicolò Cioccoloni lavora con occhiali ingranditori e luce frontale" loading="lazy" width="667" height="1000"><figcaption>Precisione con ingrandimento ottico</figcaption></figure>
-      <figure><img src="images/studio-ortodonzia.webp" alt="La dottoressa Trombetti durante una visita ortodontica" loading="lazy" width="667" height="1000"><figcaption>Visita ortodontica</figcaption></figure>
-      <figure><img src="images/studio-ascolto.webp" alt="La dottoressa Trombetti spiega il trattamento a una paziente" loading="lazy" width="667" height="1000"><figcaption>Il tempo per ascoltare</figcaption></figure>
+      <figure><img src="images/studio-accoglienza.webp" alt="Un'assistente sistema il bavaglino a un paziente prima della seduta" loading="lazy" width="667" height="1000"><figcaption>Un'accoglienza attenta</figcaption></figure>
+      <figure><img src="images/studio-cura.webp" alt="Il dottor Nicolò Cioccoloni esegue un trattamento con occhiali ingranditori" loading="lazy" width="667" height="1000"><figcaption>Cura dei dettagli</figcaption></figure>
       <figure><img src="images/studio-squadra.webp" alt="Il dottor Iacopo Cioccoloni e un'assistente lavorano insieme alla poltrona" loading="lazy" width="667" height="1000"><figcaption>Lavoro di squadra</figcaption></figure>
     </div>
   </div>
@@ -406,7 +461,7 @@ details[open] .faqchev{transform:rotate(45deg)}
       <h2 style="font-size:clamp(2rem,3.4vw,2.9rem)">Professionisti che si prendono cura di te</h2>
       <p style="margin-top:18px;font-size:1.05rem;color:#4b5763;line-height:1.65">Volti veri, competenze reali. Una squadra che lavora insieme per il tuo benessere.</p>
     </div>
-    <div style="margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px" class="reveal">
+    <div class="team-grid reveal" style="margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
       <article class="team-card" style="background:#fff;border:1px solid rgba(22,58,95,.09);border-radius:20px;overflow:hidden">
         <div style="aspect-ratio:4/5;overflow:hidden;background:#eceae4">
           <img src="images/team-nicolo.webp" alt="Dott. Nicolò Cioccoloni" loading="lazy" width="820" height="1025" style="width:100%;height:100%;object-fit:cover;object-position:center top">
@@ -429,17 +484,7 @@ details[open] .faqchev{transform:rotate(45deg)}
       </article>
       <article class="team-card" style="background:#fff;border:1px solid rgba(22,58,95,.09);border-radius:20px;overflow:hidden">
         <div style="aspect-ratio:4/5;overflow:hidden;background:#eceae4">
-          <img src="images/team-cristina.webp" alt="Dott.ssa Cristina Trombetti" loading="lazy" width="820" height="1025" style="width:100%;height:100%;object-fit:cover;object-position:center top">
-        </div>
-        <div style="padding:22px 22px 26px">
-          <h3 style="font-size:1.18rem;margin-bottom:3px">Dott.ssa Cristina Trombetti</h3>
-          <div style="font:600 13px 'Manrope',sans-serif;letter-spacing:.04em;color:#B0894C;text-transform:uppercase;margin-bottom:10px">Ortodontista</div>
-          <p style="color:#5a6772;font-size:.94rem;line-height:1.55">Si occupa dell'allineamento dei denti, dall'ortodonzia tradizionale a quella invisibile.</p>
-        </div>
-      </article>
-      <article class="team-card" style="background:#fff;border:1px solid rgba(22,58,95,.09);border-radius:20px;overflow:hidden">
-        <div style="aspect-ratio:4/5;overflow:hidden;background:#eceae4">
-          <img src="images/team-ilaria.webp" alt="Dott.ssa Ilaria Guarraccino" loading="lazy" width="820" height="1025" style="width:100%;height:100%;object-fit:cover;object-position:center top">
+          <img src="images/team-ilaria.webp" alt="Dott.ssa Ilaria Guarraccino, igienista dentale" loading="lazy" width="820" height="1025" style="width:100%;height:100%;object-fit:cover;object-position:center top">
         </div>
         <div style="padding:22px 22px 26px">
           <h3 style="font-size:1.18rem;margin-bottom:3px">Dott.ssa Ilaria Guarraccino</h3>
@@ -449,7 +494,7 @@ details[open] .faqchev{transform:rotate(45deg)}
       </article>
       <article class="team-card" style="background:#fff;border:1px solid rgba(22,58,95,.09);border-radius:20px;overflow:hidden">
         <div style="aspect-ratio:4/5;overflow:hidden;background:#eceae4">
-          <img src="images/team-giulia.webp" alt="Giulia, assistente alla poltrona" loading="lazy" width="820" height="1025" style="width:100%;height:100%;object-fit:cover;object-position:center top">
+          <img src="images/team-giulia.webp" alt="Giulia, assistente alla poltrona, nello studio" loading="lazy" width="820" height="1025" style="width:100%;height:100%;object-fit:cover;object-position:center top">
         </div>
         <div style="padding:22px 22px 26px">
           <h3 style="font-size:1.18rem;margin-bottom:3px">Giulia</h3>
@@ -457,17 +502,8 @@ details[open] .faqchev{transform:rotate(45deg)}
           <p style="color:#5a6772;font-size:.94rem;line-height:1.55">Accoglie i pazienti e affianca i professionisti durante ogni trattamento.</p>
         </div>
       </article>
-      <article class="team-card" style="background:#fff;border:1px solid rgba(22,58,95,.09);border-radius:20px;overflow:hidden">
-        <div style="aspect-ratio:4/5;overflow:hidden;background:#eceae4">
-          <img src="images/team-natalia.webp" alt="Natalia, assistente alla poltrona" loading="lazy" width="820" height="1025" style="width:100%;height:100%;object-fit:cover;object-position:center top">
-        </div>
-        <div style="padding:22px 22px 26px">
-          <h3 style="font-size:1.18rem;margin-bottom:3px">Natalia</h3>
-          <div style="font:600 13px 'Manrope',sans-serif;letter-spacing:.04em;color:#B0894C;text-transform:uppercase;margin-bottom:10px">Assistente</div>
-          <p style="color:#5a6772;font-size:.94rem;line-height:1.55">Assicura comfort e serenità in studio, prendendosi cura di ogni dettaglio.</p>
-        </div>
-      </article>
     </div>
+    <p class="team-hint" aria-hidden="true">Scorri per conoscere tutto il team <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
     <p style="margin-top:24px;font-size:.86rem;color:#8a95a0;font-style:italic">Le biografie e i percorsi formativi dei professionisti sono in aggiornamento.</p>
   </div>
 </section>
@@ -699,7 +735,7 @@ details[open] .faqchev{transform:rotate(45deg)}
         <ul style="display:grid;gap:12px;font-size:.98rem;color:rgba(255,255,255,.72)">
           <li>Roma · <a href="tel:+390668210621" class="footer-link">06 6821 0621</a></li>
           <li>Poggio Moiano · <a href="tel:+390765876694" class="footer-link">0765 876694</a></li>
-          <li>Email · <span style="font-style:italic;opacity:.7">da inserire</span></li>
+          <li>Email · <a href="mailto:odontoiatriacioccoloni@gmail.com" class="footer-link" style="overflow-wrap:anywhere">odontoiatriacioccoloni@gmail.com</a></li>
           <li><a href="https://prenota.alfadocs.com/p/roma-studio-dott-nicolo-e-dott-iacopo-cioccoloni-28173" target="_blank" rel="noopener" class="footer-link" style="color:#D9C6A5;font-weight:600">Prenota online →</a></li>
         </ul>
       </div>
@@ -724,10 +760,23 @@ details[open] .faqchev{transform:rotate(45deg)}
       <span><strong style="color:#163A5F">Cookie statistici/marketing</strong> — al momento non utilizzati; se attivati in futuro, richiederanno il tuo consenso.</span>
     </label>
   </div>
-  <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
+  <div class="cookie-actions" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
     <button id="cookie-customize-btn" type="button" style="background:#fff;color:#163A5F;font:600 14px 'Manrope',sans-serif;padding:11px 18px;border-radius:100px;border:1.5px solid rgba(22,58,95,.2);cursor:pointer">Personalizza</button>
     <button id="cookie-reject-btn" type="button" style="background:#fff;color:#163A5F;font:600 14px 'Manrope',sans-serif;padding:11px 18px;border-radius:100px;border:1.5px solid rgba(22,58,95,.2);cursor:pointer">Rifiuta</button>
     <button id="cookie-accept-btn" type="button" style="background:#163A5F;color:#fff;font:600 14px 'Manrope',sans-serif;padding:11px 20px;border-radius:100px;border:none;cursor:pointer">Accetta tutti</button>
+  </div>
+</div>
+
+<!-- ============ BARRA CTA MOBILE (sempre visibile) ============ -->
+<div class="cta-bar" role="region" aria-label="Azioni rapide: chiama, prenota, sedi">
+  <div class="cta-inner">
+    <div id="cta-call-sheet" class="cta-sheet" role="group" aria-label="Scegli la sede da chiamare" hidden>
+      <a href="tel:+390668210621"><span class="cs-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span><span class="cs-t">Roma · Prati</span><span class="cs-n">06 6821 0621</span><span class="cs-h">Lun · Mer · Ven</span></span></a>
+      <a href="tel:+390765876694"><span class="cs-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span><span class="cs-t">Poggio Moiano</span><span class="cs-n">0765 876694</span><span class="cs-h">Mar · Gio</span></span></a>
+    </div>
+    <button type="button" id="cta-call-btn" class="cta-btn cta-secondary" aria-expanded="false" aria-controls="cta-call-sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>Chiama</button>
+    <a class="cta-btn cta-primary" href="https://prenota.alfadocs.com/p/roma-studio-dott-nicolo-e-dott-iacopo-cioccoloni-28173" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Prenota online</a>
+    <a class="cta-btn cta-secondary" href="#sedi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Sedi</a>
   </div>
 </div>
 
@@ -810,6 +859,27 @@ details[open] .faqchev{transform:rotate(45deg)}
   document.querySelectorAll('.mobile-link').forEach(function(a){
     a.addEventListener('click', closeMenu);
   });
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('cta-call-btn');
+  var sheet = document.getElementById('cta-call-sheet');
+  if (!btn || !sheet) return;
+  function close(){ sheet.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  function open(){ sheet.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (sheet.hidden) open(); else close();
+  });
+  document.addEventListener('click', function(e){
+    if (!sheet.hidden && !sheet.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !sheet.hidden) { close(); btn.focus(); }
+  });
+  sheet.addEventListener('click', function(){ setTimeout(close, 50); });
+  window.addEventListener('scroll', function(){ if (!sheet.hidden) close(); }, { passive: true });
 })();
 </script>
 </body>
