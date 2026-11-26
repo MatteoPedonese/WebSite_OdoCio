@@ -24,4 +24,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://matteopedonese.github.io/WebSite_OdoCio/sitemap.xml
+Sitemap: https://odontoiatriacioccoloni.com/sitemap.xml

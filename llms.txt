@@ -6,10 +6,10 @@ Il sito e' una pagina unica in italiano. Questa e' la versione leggibile dagli a
 
 ## Contenuti
 
-- [Pagina completa in Markdown](https://matteopedonese.github.io/WebSite_OdoCio/index.md): chi siamo, servizi, tecnologie, team, sedi, FAQ e contatti.
-- [Sito web](https://matteopedonese.github.io/WebSite_OdoCio/): versione HTML.
-- [Privacy Policy](https://matteopedonese.github.io/WebSite_OdoCio/privacy-policy.html)
-- [Cookie Policy](https://matteopedonese.github.io/WebSite_OdoCio/cookie-policy.html)
+- [Pagina completa in Markdown](https://odontoiatriacioccoloni.com/index.md): chi siamo, servizi, tecnologie, team, sedi, FAQ e contatti.
+- [Sito web](https://odontoiatriacioccoloni.com/): versione HTML.
+- [Privacy Policy](https://odontoiatriacioccoloni.com/privacy-policy.html)
+- [Cookie Policy](https://odontoiatriacioccoloni.com/cookie-policy.html)
 
 ## Come prenotare una visita
 
