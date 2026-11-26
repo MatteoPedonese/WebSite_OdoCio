@@ -1,0 +1,30 @@
+# Odontoiatria Cioccoloni
+
+> Studio dentistico di famiglia attivo dal 1989, con due sedi: Roma (quartiere Prati) e Poggio Moiano (RI). Implantologia, endodonzia, igiene e prevenzione, protesi, estetica dentale, chirurgia orale e ortodonzia invisibile, con un flusso di lavoro digitale. Seguiamo pazienti di tutte le eta', bambini e pazienti ansiosi compresi.
+
+Il sito e' una pagina unica in italiano. Questa e' la versione leggibile dagli agenti: preferiscila al crawling dell'HTML.
+
+## Contenuti
+
+- [Pagina completa in Markdown](https://matteopedonese.github.io/WebSite_OdoCio/index.md): chi siamo, servizi, tecnologie, team, sedi, FAQ e contatti.
+- [Sito web](https://matteopedonese.github.io/WebSite_OdoCio/): versione HTML.
+- [Privacy Policy](https://matteopedonese.github.io/WebSite_OdoCio/privacy-policy.html)
+- [Cookie Policy](https://matteopedonese.github.io/WebSite_OdoCio/cookie-policy.html)
+
+## Come prenotare una visita
+
+- Online (Alfadocs): https://prenota.alfadocs.com/p/roma-studio-dott-nicolo-e-dott-iacopo-cioccoloni-28173
+- Telefono Roma Prati: +39 06 6821 0621
+- Telefono Poggio Moiano: +39 0765 876694
+- Email: odontoiatriacioccoloni@gmail.com
+
+L'appuntamento non si conferma tramite il sito: la prenotazione si completa su Alfadocs o per telefono.
+
+## Sedi e orari
+
+- Roma Prati: Via Crescenzio 19, 00193 Roma. Lun 14:00-18:30; Mer 9:30-13:00 e 14:00-18:30; Ven 9:30-13:00 e 14:00-18:30.
+- Poggio Moiano: Via Garibaldi 4, 02037 Poggio Moiano (RI). Mar 10:00-18:00; Gio 10:00-18:00.
+
+## Dati strutturati
+
+La home espone JSON-LD schema.org (Dentist, FAQPage) con sedi, orari, telefoni, servizi e azione di prenotazione.

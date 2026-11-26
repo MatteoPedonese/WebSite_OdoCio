@@ -1,0 +1,27 @@
+# Odontoiatria Cioccoloni - i contenuti pubblici del sito sono liberamente consultabili
+# da motori di ricerca e assistenti AI.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://matteopedonese.github.io/WebSite_OdoCio/sitemap.xml
