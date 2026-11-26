@@ -35,6 +35,7 @@ summary{list-style:none;cursor:pointer}
 details[open] .faqchev{transform:rotate(45deg)}
 :focus-visible{outline:2.5px solid #163A5F;outline-offset:3px;border-radius:4px}
 @keyframes revealUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media (min-width:600px) and (max-width:1023px){.roma-gallery{flex-basis:100%!important}.roma-gallery img{height:auto!important;aspect-ratio:3/2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 
 /* --- header --- */
@@ -545,7 +546,7 @@ details[open] .faqchev{transform:rotate(45deg)}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
         </div>
-        <div style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eceae4">
+        <div class="roma-gallery" style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eceae4">
           <img src="images/roma-sala-attesa.webp" alt="Sala d'attesa e reception nella sede di Roma" loading="lazy" width="1500" height="1000" style="width:100%;height:100%;object-fit:cover;min-height:150px">
           <img src="images/roma-sala-operativa.webp" alt="Sala operativa nella sede di Roma con riunito e microscopio" loading="lazy" width="1500" height="1000" style="width:100%;height:100%;object-fit:cover;min-height:150px">
           <img src="images/roma-studio.webp" alt="Studio con scrivania e apparecchio radiologico nella sede di Roma" loading="lazy" width="1500" height="1000" style="width:100%;height:100%;object-fit:cover;min-height:150px">
